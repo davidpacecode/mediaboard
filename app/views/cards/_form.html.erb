@@ -23,8 +23,13 @@
 
   <div>
     <%= form.label :kind, style: "display: block" %>
-    <%= form.select :kind, Card.kinds.keys %>
+    <%= form.select :kind, Card.kinds.keys.map { |key| [key.humanize, key] } %>
     <%# form.number_field :kind %>
+  </div>
+
+  <div>
+    <%= form.label :description, style: "display: block" %>
+    <%= form.rich_textarea :description %>
   </div>
 
   <div>
@@ -34,7 +39,7 @@
 
   <div>
     <%= form.label :status, style: "display: block" %>
-    <%= form.select :status, Card.statuses.keys %>
+    <%= form.select :status, Card.statuses.keys.map { |key| [key.humanize, key] } %>
     <%# form.number_field :status %>
   </div>
 

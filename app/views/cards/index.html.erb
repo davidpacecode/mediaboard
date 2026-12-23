@@ -14,3 +14,37 @@
 </div>
 
 <%= link_to "New card", new_card_path %>
+
+<div class="wa-grid wa-gap-2xl">
+  <div class="wa-stack">
+    <div class="wa-cluster wa-gap-s">
+      <span>Maybe</span>
+      <wa-badge appearance="filled outlined" variant="neutral">1</wa-badge>
+    </div>
+    <wa-card>
+      <div class="wa-stack wa-gap-2xs">
+        <% @cards.each do |card| %>
+          <div class="wa-cluster wa-gap-2xs">
+            <span class="wa-heading-m"><%= card.title %></span>
+            <wa-dropdown>
+              <wa-button id="task-action-4" slot="trigger" appearance="plain" size="s">
+                <wa-icon name="ellipsis" label="More actions"></wa-icon>
+              </wa-button>
+                <wa-dropdown-item>Copy link</wa-dropdown-item>
+                <wa-dropdown-item>Rename</wa-dropdown-item>
+                <wa-dropdown-item>Move to trash</wa-dropdown-item>
+            </wa-dropdown>
+            <wa-tooltip for="task-action-4">More actions</wa-tooltip>
+          </div>
+          <div class="wa-cluster wa-gap-2xs">
+            <wa-badge appearance="outlined" pill><%= card.kind.titleize %></wa-badge>
+          </div>
+        <% end %>
+      </div>
+    </wa-card>
+    <wa-button appearance="plain">
+      <wa-icon slot="start" name="plus"></wa-icon>
+      Add Task
+    </wa-button>
+  </div>
+</div>
